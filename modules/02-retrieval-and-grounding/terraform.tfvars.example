@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars to customize defaults.
+# Note: 'basic' (~$0.10/hr) enables semantic reranker (free tier) and full hybrid/vector RAG.
+# Switch to 'free' if you want $0 idle cost (limited to 50 MB, no semantic ranker, max 1 free service/subscription).
+search_sku                    = "basic"
+semantic_search_sku           = "free"
+embedding_model_name          = "text-embedding-3-small"
+embedding_model_version       = "1"
+embedding_deployment_capacity = 10

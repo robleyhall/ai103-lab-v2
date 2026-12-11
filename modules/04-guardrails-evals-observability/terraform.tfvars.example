@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars to customize defaults.
+deploy_guarded_model  = true
+guarded_model_name    = "gpt-4o"
+guarded_model_version = "2024-11-20"

@@ -1,0 +1,7 @@
+flowchart LR
+    IN["User Input / Indirect Docs"] --> SHIELD["RAI Policy & Blocklist<br/>(Harm Filters + Prompt Shields)"]
+    SHIELD --> MODEL["Foundry Model Deployment"]
+    MODEL --> OUT["Filtered Output"]
+    MODEL -->|Diagnostic Logs| LAW["Log Analytics Workspace"]
+    APP["App / Agent Runtime"] -->|OpenTelemetry Traces| APPI["Application Insights"]
+    APPI --> EVAL["Automated Evaluations<br/>(LLM-as-Judge: Groundedness, Relevance, Safety)"]

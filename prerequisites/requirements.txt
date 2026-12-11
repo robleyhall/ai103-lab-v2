@@ -1,0 +1,21 @@
+# Python SDK dependencies for AI-103 hands-on lab scripts
+# Install inside a virtual environment:
+#   python3 -m venv .venv && source .venv/bin/activate && pip install -r prerequisites/requirements.txt
+
+openai>=1.70.0
+azure-identity>=1.21.0
+azure-ai-projects>=1.0.0b10
+azure-ai-textanalytics>=5.3.0
+azure-ai-translation-text>=1.0.1
+azure-cognitiveservices-speech>=1.42.0
+azure-search-documents>=11.5.2
+azure-storage-blob>=12.24.0
+azure-core-tracing-opentelemetry>=1.0.0b12
+azure-monitor-opentelemetry>=1.6.4
+opentelemetry-sdk>=1.30.0
+requests>=2.32.0
+python-dotenv>=1.0.1
+
+# Optional: Microsoft Agent Framework (preview/GA package name may vary by release)
+# Install when starting Module 03:
+#   pip install agent-framework --pre

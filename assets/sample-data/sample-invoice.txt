@@ -1,0 +1,22 @@
+INVOICE #INV-2026-0842
+Vendor: Northwind Cloud Consulting LLC
+Vendor Address: 420 Harbor Way, Suite 300, Portsmouth, NH 03801
+Vendor Contact: billing@northwindcloud.example | (603) 555-0194
+
+Bill To: Contoso Retail Group
+Attention: Jordan Rivera (Account ID: CRG-99104)
+Invoice Date: 2026-11-15
+Due Date: 2026-12-15
+Payment Terms: Net 30
+
+Line Items:
+1. Microsoft Foundry Architecture Workshop (16 hours @ $225.00)     $3,600.00
+2. Azure AI Search Hybrid RAG Index Setup (8 hours @ $225.00)       $1,800.00
+3. Responsible AI Guardrail & Eval Pipeline (6 hours @ $225.00)     $1,350.00
+
+Subtotal:                                                           $6,750.00
+Tax (0% - NH):                                                          $0.00
+Total Due:                                                          $6,750.00
+
+Notes:
+All work completed under SOW-2026-11. Please reference INV-2026-0842 on wire remittance.

@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars to customize defaults.
+create_isolated_agents_project = true
+
+# Optional: enable Basic ACR (~$0.17/day) only when testing containerized Hosted Agents
+enable_hosted_agent_acr = false

@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars to customize defaults.
+location                    = "eastus"
+primary_model_name          = "gpt-4o"
+primary_model_version       = "2024-11-20"
+primary_deployment_sku      = "GlobalStandard"
+primary_deployment_capacity = 10
+
+# Optional: enable model-router if supported in your chosen region (check with az cognitiveservices model list)
+enable_model_router  = false
+model_router_version = "2025-11-18"
+
+# Set to false after testing API key auth to enforce Entra-only keyless access
+local_auth_enabled = true

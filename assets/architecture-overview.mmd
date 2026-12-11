@@ -1,0 +1,76 @@
+flowchart TB
+    subgraph Sub["Azure Subscription (Visual Studio / MSDN) — East US"]
+        direction TB
+
+        subgraph M00["Module 00: Foundation (rg-certlab-00-foundation)"]
+            LAW["Log Analytics Workspace"]
+            APPI["Application Insights"]
+            KV["Azure Key Vault (RBAC)"]
+            BUDGET["Cost Budget Alert"]
+        end
+
+        subgraph M01["Module 01: Foundry & Models (rg-certlab-01-foundry)"]
+            FOUNDRY["Microsoft Foundry Resource<br/>(AIServices, project_management_enabled)"]
+            PROJ["Foundry Project<br/>(SystemAssigned MI)"]
+            GPT["Primary Model Deployment<br/>(gpt-4o / GlobalStandard)"]
+            ROUTER["Model Router Deployment<br/>(optional / configurable)"]
+        end
+
+        subgraph M02["Module 02: Retrieval & Grounding (rg-certlab-02-retrieval)"]
+            BLOB["Storage Account + Blob Container<br/>(Sample Policy & Docs)"]
+            SEARCH["Azure AI Search (Basic)<br/>Vector + Hybrid + Semantic Free"]
+            EMBED["Embedding Deployment<br/>(text-embedding-3-small)"]
+        end
+
+        subgraph M03["Module 03: Agents & Tools (rg-certlab-03-agents)"]
+            AGENT_CODE["Python Apps & Agent Framework<br/>(Responses Tools, GroupChat, Workflow)"]
+            ACR["Azure Container Registry<br/>(Optional Hosted Agent)"]
+            MCP["External/Local Tools<br/>(Code Interpreter, OpenAPI, MCP)"]
+        end
+
+        subgraph M04["Module 04: Guardrails & Ops (rg-certlab-04-governance)"]
+            RAI["RAI Content Filter Policy<br/>+ Blocklist"]
+            DIAG["Diagnostic Settings<br/>(Foundry -> Log Analytics)"]
+            EVAL["LLM-as-Judge Evals<br/>+ OTel Traces"]
+        end
+
+        subgraph M05["Module 05: Language, Speech, Translation (rg-certlab-05-text-speech)"]
+            SPEECH["Azure AI Speech (S0)<br/>STT / TTS"]
+            TRANS["Azure AI Translator (S1/F0)<br/>Translate & Transliterate"]
+            LANG["Language & PII Redaction<br/>(via Foundry AIServices)"]
+        end
+
+        subgraph M06["Module 06: Multimodal Vision & Media (rg-certlab-06-vision)"]
+            VISION["Multimodal Vision Analysis<br/>(Responses API + base64 image)"]
+            GENMEDIA["Opt-in Image/Video Deployments<br/>(FLUX / gpt-image / Sora — gated)"]
+        end
+
+        subgraph M07["Module 07: Content Understanding (rg-certlab-07-extraction)"]
+            CU["Azure Content Understanding<br/>(Layout / Custom Analyzers)"]
+            OUT["Structured JSON / Markdown<br/>-> RAG & Agent Grounding"]
+        end
+    end
+
+    DEV["Developer Workstation<br/>(Entra ID via az login)"] --> FOUNDRY
+    DEV --> AGENT_CODE
+    FOUNDRY --> PROJ
+    FOUNDRY --> GPT
+    FOUNDRY --> ROUTER
+    FOUNDRY --> EMBED
+    FOUNDRY --> RAI
+    FOUNDRY --> DIAG
+    DIAG --> LAW
+    APPI --> LAW
+    EVAL --> APPI
+    BLOB --> SEARCH
+    EMBED --> SEARCH
+    SEARCH --> PROJ
+    AGENT_CODE --> PROJ
+    AGENT_CODE --> MCP
+    AGENT_CODE -.-> ACR
+    FOUNDRY --> LANG
+    FOUNDRY --> VISION
+    FOUNDRY -.-> GENMEDIA
+    FOUNDRY --> CU
+    CU --> OUT
+    OUT --> SEARCH

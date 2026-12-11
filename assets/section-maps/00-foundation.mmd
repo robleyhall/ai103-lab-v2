@@ -1,0 +1,7 @@
+flowchart LR
+    ENTRA["Microsoft Entra ID<br/>(Current Signed-In User)"] -->|Key Vault Secrets Officer| KV["Azure Key Vault<br/>(RBAC-enabled, Soft Delete)"]
+    APPI["Application Insights<br/>(OpenTelemetry Traces & Metrics)"] --> LAW["Log Analytics Workspace<br/>(30-day Retention)"]
+    RG["Resource Group<br/>certlab-00-foundation"] --> KV
+    RG --> LAW
+    RG --> APPI
+    RG -.-> BUDGET["Optional Cost Budget Alert"]

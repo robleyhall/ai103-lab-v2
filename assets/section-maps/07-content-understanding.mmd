@@ -1,0 +1,5 @@
+flowchart LR
+    RAW["Unstructured Input<br/>(Invoice, Policy, Image, Audio)"] --> CU["Azure Content Understanding<br/>(Foundry AIServices Analyzer)"]
+    SCHEMA["Prebuilt or Custom Schema<br/>(Fields + Layout + OCR)"] --> CU
+    CU --> MD["Structured JSON + Clean Markdown"]
+    MD --> RAG["Azure AI Search / Foundry IQ<br/>& Downstream Agents"]

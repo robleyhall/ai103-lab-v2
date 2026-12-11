@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars to customize defaults.
+# Image generation is enabled by default using dall-e-3 (Standard, 3.0).
+# Set enable_image_generation = false if you want to skip image generation quota usage.
+vision_sku              = "S1"
+enable_image_generation = true
+image_model_name        = "dall-e-3"
+image_model_version     = "3.0"
+image_model_sku         = "Standard"

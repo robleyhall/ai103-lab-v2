@@ -1,0 +1,6 @@
+flowchart TB
+    APP["Python Client (Entra ID / Key)"]
+    APP -->|TextAnalyticsClient| LANG["Foundry AIServices<br/>(Language Detect, NER, PII Redaction)"]
+    APP -->|REST / SDK| TRANS["Azure AI Translator<br/>(Translate + Transliterate)"]
+    APP -->|Speech SDK| SPEECH["Azure AI Speech (S0)<br/>(TTS Synthesis & STT Transcription)"]
+    SPEECH -.-> VOICE["Voice Live & Avatars<br/>(Portal / Regional Walkthrough)"]

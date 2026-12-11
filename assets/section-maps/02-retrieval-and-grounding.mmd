@@ -1,0 +1,6 @@
+flowchart LR
+    DOCS["Sample Documents<br/>(contoso-ai-policy.md, sample-invoice.txt)"] --> BLOB["Azure Blob Storage<br/>(OAuth / Entra Auth)"]
+    BLOB --> INDEXER["Chunking & Embeddings<br/>(text-embedding-3-small)"]
+    INDEXER --> SEARCH["Azure AI Search (Basic)<br/>Lexical + Vector + Semantic Free"]
+    SEARCH -->|Top-K Grounded Passages<br/>+ Citations| MODEL["Foundry Model<br/>(Responses API)"]
+    SEARCH -.->|Portal / Foundry IQ| KB["Foundry IQ Knowledge Base"]

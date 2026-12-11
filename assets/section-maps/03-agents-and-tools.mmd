@@ -1,0 +1,12 @@
+flowchart TB
+    USER["User Prompt / Trigger"] --> ORCH["Microsoft Agent Framework"]
+    subgraph Patterns["Orchestration Patterns"]
+        GC["Group Chat<br/>(Creator <-> Critic)"]
+        WF["Deterministic Workflow<br/>(Executors + HITL Gate)"]
+        TOOLS["Responses API Tools<br/>(Code Interpreter, Functions)"]
+    end
+    ORCH --> Patterns
+    Patterns --> PROJ["Foundry Project & Model"]
+    Patterns -.-> MCP["Toolbox / MCP / OpenAPI"]
+    HOSTED["Hosted Agent Container<br/>(Optional ACR)"] -.-> PROJ
+    PROJ -.-> PUB["Publish Target<br/>(Web / Teams / M365 - Tenant-gated)"]

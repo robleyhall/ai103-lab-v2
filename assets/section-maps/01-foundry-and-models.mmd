@@ -1,0 +1,15 @@
+flowchart TB
+    DEV["Python SDK / Playground<br/>(Entra ID DefaultAzureCredential)"]
+    DEV -->|OpenAI v1 Endpoint<br/>/openai/v1| FOUNDRY
+    DEV -->|Project Endpoint<br/>/api/projects/name| PROJ
+
+    subgraph RG["rg-certlab-01-foundry"]
+        FOUNDRY["Microsoft Foundry Account<br/>(kind: AIServices, S0)"]
+        PROJ["Foundry Project<br/>(SystemAssigned MI)"]
+        CHAT["Chat/Multimodal Deployment<br/>(gpt-4o, GlobalStandard)"]
+        ROUTER["Model Router Deployment<br/>(optional, GlobalStandard)"]
+    end
+
+    FOUNDRY --> PROJ
+    FOUNDRY --> CHAT
+    FOUNDRY -.-> ROUTER

@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars to customize defaults.
+# Recommended: export TF_VAR_subscription_id=$(az account show --query id -o tsv)
+
+location   = "eastus"
+lab_prefix = "certlab"
+
+# Optional monthly budget alert (recommended for Visual Studio / MSDN credits):
+# enable_budget_alert   = true
+# budget_amount_usd     = 25
+# budget_start_date     = "2026-12-01T00:00:00Z"
+# budget_contact_emails = ["you@example.com"]

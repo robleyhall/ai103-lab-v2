@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars to customize defaults.
+# S / S0 / S1 avoid the 1-per-subscription F0 quota limit while billing only for actual lab calls (<$0.25 typical).
+# Switch to F0 if you have no existing free Language/Speech/Translator resources in your subscription.
+language_sku        = "S"
+speech_sku          = "S0"
+translator_sku      = "S1"
+translator_location = "eastus"

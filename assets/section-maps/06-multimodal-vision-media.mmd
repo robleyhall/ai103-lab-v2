@@ -1,0 +1,5 @@
+flowchart LR
+    IMG["Local Image / URL<br/>(base64 data URI)"] --> MM["Multimodal Model<br/>(Responses API input_image)"]
+    MM --> CAP["Captions / Alt-Text / Visual Q&A<br/>+ Visual Prompt-Injection Check"]
+    TXT["Text Prompt"] -.->|Opt-in Flag| IMGGEN["Image Generation<br/>(gpt-image / FLUX)"]
+    TXT -.->|Opt-in & Quota-gated| VIDGEN["Video Generation<br/>(Sora 2 — Portal/Playground)"]

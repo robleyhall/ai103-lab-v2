@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars to customize defaults.
+# Deploys a dedicated Content Understanding AIServices (S0) account by default.
+# Set use_dedicated_cu_account = false to reuse Module 01's Foundry endpoint instead.
+use_dedicated_cu_account = true
+cu_location              = "eastus"
